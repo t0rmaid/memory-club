@@ -1,7 +1,9 @@
 # Memory Club — Appunti e Documentazione Completa
 
 > Ultimo aggiornamento: **19 dicembre 2026**
-> Stato build: `npm run build` OK (`tsc --noEmit && vite build`, 0 errori, 0 warning) · APK debug aggiornato in `android/app/build/outputs/apk/debug/app-debug.apk`.
+> Versione rilasciata: **`v1.0.0`** · Repo pubblico: https://github.com/t0rmaid/memory-club
+> Release APK: https://github.com/t0rmaid/memory-club/releases/tag/v1.0.0 (`MemoryClub-v1.0.0.apk`)
+> Stato build: `npm run build` OK (`tsc --noEmit && vite build`, 0 errori, 0 warning) · APK compilato e pubblicato.
 
 ---
 
@@ -50,7 +52,8 @@ android\gradlew.bat -p android assembleDebug
 | `src/lib/figure-art.ts` | 36 SVG inline con `viewBox` quadrato auto-centrato e `preserveAspectRatio="xMidYMid meet"` |
 | `src/lib/storage.ts` | Persistenza `localStorage` (`memory-coppie.settings.v1`, `memory-coppie.history.v1`, max 50 partite) |
 | `src/lib/feedback.ts` | Audio (`card-flip.mp3` via Web Audio API + fallback synth), chime stelle, fanfare vittoria 1/2/3, particelle/shockwave/pioggia/fuochi su `<canvas>` |
-| `src/lib/ambient.ts` | Suoni ambientali (rumori bianchi) procedurali via Web Audio API per Home e le 4 stanze, con pausa automatica quando l'app è in background |
+| `src/lib/ambient.ts` | 5 loop MP3 ambientali reali (`ambient-{home,room,arcade,pizzeria,xmas}.mp3`) con autoplay nativo Android e pausa in background |
+| `src/lib/updater.ts` | Controllo aggiornamenti via GitHub Releases (`t0rmaid/memory-club/releases/latest`) richiamato solo dall'Area genitori |
 | `src/ui/app.ts` | Rendering Home, Area genitori, partita, selettore stanze, celebrazioni 1/2/3 stelle, timeout legati ad `AbortController` |
 | `src/styles/home-screen.css` | Scena Home *street/parchetto*, dock compatto traslucido, selettore stanze, atmosfere `day/sunset/night`, overlay Natale |
 | `src/styles/game-screen.css` | 4 stanze illustrate, vassoio semitrasparente, carte trovate che svelano la stanza, overlay atmosferici, fix popup vittoria |
@@ -96,10 +99,13 @@ android\gradlew.bat -p android assembleDebug
 
 ## 6. Ottimizzazioni performance & UX (19 dic sera)
 
-- [x] **Eliminati ~144 `filter: drop-shadow` simultanei** su carte/figure/emblemi, `backdrop-filter: blur` sul vassoio e `blur`/`mix-blend-mode` sulle luci delle stanze → drastica riduzione riscaldamento telefono e consumo batteria.
-- [x] **Canvas `<fx-canvas>` rigorosamente on-demand** (`dpr` cappato a `1.5`, stop al loop infinito da fermo).
-- [x] **Flip carte scattante e fluido**: `250ms cubic-bezier(0.22, 1, 0.36, 1)` + `will-change: transform`.
+- [x] **Eliminati ~144 `filter: drop-shadow` simultanei**, `backdrop-filter: blur` sul vassoio e `blur`/`mix-blend-mode` sulle luci delle stanze.
+- [x] **Animazioni continue nelle stanze disattivate** durante la partita (GPU quasi a zero → telefono fresco).
+- [x] **Carte *flat 2D* tattili** con flip orizzontale `scaleX` (rimossi `will-change: transform`, `preserve-3d` e `perspective` dalle 48 carte).
+- [x] **Effetti match brillanti ripristinati**: `22` particelle per carta + shockwave dorato (`MAX_PARTICLES = 130`, `MAX_SHOCKWAVES = 6`, senza blending `'lighter'`), attivi solo ~0,7 s al momento del match.
+- [x] **Canvas `<fx-canvas>` rigorosamente on-demand** (`dpr` cappato a `1.5`).
 - [x] **Instant tap-through**: toccando una terza carta mentre una coppia sbagliata è ancora scoperta, le due carte si richiudono istantaneamente e si gira subito la nuova carta (`0 ms` di attesa!).
+- [x] **Repository Git + GitHub pubblico + Release `v1.0.0`** pubblicati con `MemoryClub-v1.0.0.apk` e controllo aggiornamenti nell'Area genitori (`src/lib/updater.ts`).
 - [x] **Home compattata a `100dvh`**: `GIOCA` sempre visibile, mascotte scalata sull'altezza dello schermo, 5 pillole difficoltà compatte senza stelline (`20 | 30 | 36 | 42 | 48`), `Natale` bianco-neve vs verde selezionato, anello dorato `650ms` attorno all'ingranaggio Area genitori.
 - [x] **Riga `Luce Home` compattata** in colonna nell'Area genitori.
 - [x] **Selettore stanza rimosso dalle stanze di gioco** (si sceglie solo in Home → ~85 px recuperati in basso).
