@@ -1,0 +1,1107 @@
+/* Premium casual-game redesign: only the game screen and its win overlay.
+   The original toy style remains untouched in style.css (home screen). */
+
+.game-screen {
+  --sky: linear-gradient(180deg, #43aef5 0%, #8fd8ff 46%, #d6f2ff 100%);
+  --sky-pattern: radial-gradient(circle, rgb(255 255 255 / 0.55) 1.6px, transparent 2.4px);
+  --floor-bg:
+    linear-gradient(180deg, rgb(255 215 150 / 0.22), rgb(91 45 10 / 0.32)),
+    repeating-linear-gradient(90deg, transparent 0 118px, rgb(90 45 10 / 0.3) 118px 122px),
+    repeating-linear-gradient(0deg, #cf9251 0 34px, #b87a3e 34px 68px);
+  --tray-frame-bg: linear-gradient(145deg, rgb(231 179 109 / 0.48), rgb(165 102 49 / 0.42) 52%, rgb(122 67 29 / 0.46));
+  --tray-outline: rgb(89 51 21 / 0.55);
+  --tray-inner: radial-gradient(circle at 50% 18%, rgb(67 136 244 / 0.28), rgb(37 99 212 / 0.24) 56%, rgb(27 73 169 / 0.28));
+  --card-back-bg: linear-gradient(145deg, #9371ff, #545df4 52%, #22a9e8);
+  --card-back-border: #ffe59a;
+  --card-emblem: #ffd23e;
+  --card-front-border: #8a5427;
+  --accent: #ffc93c;
+  --accent-dark: #9a6200;
+  --glow: rgb(255 210 62 / 0.55);
+  --hud-a: #43306e;
+  --hud-b: #1d173f;
+  --hud-outline: #0f0a26;
+  --btn-home-a: #65d8ff;
+  --btn-home-b: #1e9be0;
+  --btn-home-shadow: #0d5f97;
+  --btn-sound-a: #ff8a7a;
+  --btn-sound-b: #ef476f;
+  --btn-sound-shadow: #a4133c;
+
+  position: relative;
+  isolation: isolate;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-bottom: 0;
+}
+
+.game-screen[data-scene="neon"] {
+  --sky: linear-gradient(180deg, #15084f 0%, #2738c8 52%, #0da5e9 100%);
+  --sky-pattern: radial-gradient(circle, rgb(255 255 255 / 0.8) 1.4px, transparent 2.2px);
+  --floor-bg:
+    linear-gradient(180deg, rgb(98 245 255 / 0.18), rgb(2 8 48 / 0.42)),
+    repeating-conic-gradient(#0d3f9e 0% 25%, #082f78 0% 50%);
+  --tray-frame-bg: linear-gradient(145deg, rgb(43 63 209 / 0.46), rgb(20 28 110 / 0.42) 58%, rgb(9 15 61 / 0.48));
+  --tray-outline: rgb(98 245 255 / 0.65);
+  --tray-inner: radial-gradient(circle at 50% 18%, rgb(29 73 184 / 0.26), rgb(16 42 124 / 0.22) 56%, rgb(7 25 79 / 0.28));
+  --card-back-bg: linear-gradient(145deg, #7a5cff, #245bff 54%, #00b3ff);
+  --card-back-border: #8ff7ff;
+  --card-emblem: #ffd23e;
+  --card-front-border: #16306e;
+  --accent: #62f5ff;
+  --accent-dark: #006d78;
+  --glow: rgb(98 245 255 / 0.5);
+  --btn-home-a: #7dd8ff;
+  --btn-home-b: #2973ff;
+  --btn-home-shadow: #123a9e;
+  --btn-sound-a: #ffb84d;
+  --btn-sound-b: #ff7a1a;
+  --btn-sound-shadow: #9c4400;
+}
+
+.game-screen[data-scene="pizzeria"] {
+  --sky: linear-gradient(180deg, #f3e0c2 0%, #e9c9a0 55%, #d6a979 100%);
+  --sky-pattern: none;
+  --floor-bg: #c46e46;
+  --tray-frame-bg: linear-gradient(145deg, rgb(216 155 90 / 0.46), rgb(158 93 40 / 0.42) 56%, rgb(110 58 22 / 0.48));
+  --tray-outline: rgb(82 40 12 / 0.58);
+  --tray-inner: radial-gradient(circle at 50% 18%, rgb(60 141 86 / 0.26), rgb(39 110 63 / 0.22) 58%, rgb(27 79 45 / 0.28));
+  --card-back-bg: linear-gradient(145deg, #ef5b4a, #c82a2a 54%, #911a1a);
+  --card-back-border: #ffe6a8;
+  --card-emblem: #ffd23e;
+  --card-front-border: #6e3a16;
+  --accent: #ffd23e;
+  --accent-dark: #8a4b00;
+  --glow: rgb(255 186 73 / 0.58);
+  --btn-home-a: #65d8ff;
+  --btn-home-b: #1e9be0;
+  --btn-home-shadow: #0d5f97;
+  --btn-sound-a: #ff8a6b;
+  --btn-sound-b: #d93829;
+  --btn-sound-shadow: #7f170f;
+}
+
+/* ---------- Scene layers ---------- */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.game-screen[data-scene="natale"] {
+  --sky: linear-gradient(180deg, #1b2848 0%, #2c3e68 55%, #5c3a21 100%);
+  --sky-pattern: none;
+  --floor-bg: #6b3b1f;
+  --tray-frame-bg: linear-gradient(145deg, rgb(176 48 48 / 0.5), rgb(120 26 26 / 0.45) 56%, rgb(78 16 16 / 0.52));
+  --tray-outline: rgb(255 215 110 / 0.65);
+  --tray-inner: radial-gradient(circle at 50% 18%, rgb(29 88 54 / 0.28), rgb(19 64 38 / 0.24) 58%, rgb(12 42 25 / 0.3));
+  --card-back-bg: linear-gradient(145deg, #c92a2a, #961b1b 54%, #6b1111);
+  --card-back-border: #ffe8a3;
+  --card-emblem: #ffd23e;
+  --card-front-border: #7a1f1f;
+  --accent: #ffd23e;
+  --accent-dark: #8a4b00;
+  --glow: rgb(255 210 90 / 0.6);
+  --btn-home-a: #65d8ff;
+  --btn-home-b: #1e9be0;
+  --btn-home-shadow: #0d5f97;
+  --btn-sound-a: #46c878;
+  --btn-sound-b: #1f8a4c;
+  --btn-sound-shadow: #11532d;
+}
+
+/* ---------- Scene photo & animated atmosphere ---------- */
+
+.scene-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.scene-fx {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.game-screen[data-scene="toy"] .fx-toy,
+.game-screen[data-scene="neon"] .fx-neon,
+.game-screen[data-scene="pizzeria"] .fx-pizzeria,
+.game-screen[data-scene="natale"] .fx-natale {
+  /* Continuous room animations disabled to keep the phone cool during gameplay. */
+  display: none;
+}
+
+/* Toy room: gentle diagonal sunbeam + floating sunlit sparkles */
+.toy-sunbeam {
+  position: absolute;
+  top: -10%;
+  left: -15%;
+  width: 90%;
+  height: 85%;
+  background: linear-gradient(132deg, rgb(255 248 196 / 0.34) 0%, rgb(255 244 176 / 0.14) 40%, transparent 70%);
+  transform-origin: top left;
+  animation: sunbeam-breathe 6.5s ease-in-out infinite alternate;
+}
+
+.toy-sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffef0 0%, rgb(255 224 122 / 0.65) 55%, transparent 75%);
+  animation: sparkle-drift 5.5s ease-in-out infinite alternate;
+}
+
+.toy-sparkle.sp-a { top: 20%; left: 22%; }
+.toy-sparkle.sp-b { top: 34%; left: 42%; width: 7px; height: 7px; animation-delay: -1.8s; animation-duration: 7s; }
+.toy-sparkle.sp-c { bottom: 20%; right: 24%; width: 9px; height: 9px; animation-delay: -3.1s; animation-duration: 6.2s; }
+
+/* Arcade / Neon: pulsing spotlights + slow light sweep */
+.neon-glow {
+  position: absolute;
+  border-radius: 50%;
+  animation: neon-pulse 4.5s ease-in-out infinite alternate;
+}
+
+.neon-glow.glow-cyan {
+  top: 0;
+  left: -12%;
+  width: 66vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgb(62 245 255 / 0.26) 0%, transparent 70%);
+}
+
+.neon-glow.glow-pink {
+  top: 2%;
+  right: -12%;
+  width: 64vw;
+  height: 48vw;
+  background: radial-gradient(circle, rgb(255 92 224 / 0.24) 0%, transparent 70%);
+  animation-delay: -2.2s;
+}
+
+.neon-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(98 245 255 / 0.14) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: neon-sweep 8.5s ease-in-out infinite;
+}
+
+/* Pizzeria: warm breathing oven firelight + gentle steam wisps + string lights shimmer */
+.oven-glow {
+  position: absolute;
+  bottom: 4%;
+  left: -8%;
+  width: 58vw;
+  height: 48vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 154 46 / 0.34) 0%, rgb(255 94 26 / 0.14) 45%, transparent 72%);
+  animation: oven-flicker 3.2s ease-in-out infinite alternate;
+}
+
+.steam-wisp {
+  position: absolute;
+  bottom: 22%;
+  left: 10%;
+  width: 38px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(255 248 232 / 0.34) 0%, transparent 70%);
+  animation: steam-rise 5.6s ease-out infinite;
+}
+
+.steam-wisp.wisp-b {
+  left: 14%;
+  width: 26px;
+  height: 58px;
+  animation-delay: -2.6s;
+  animation-duration: 6s;
+}
+
+.string-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18%;
+  background: radial-gradient(ellipse at 50% 25%, rgb(255 224 128 / 0.24), transparent 70%);
+  animation: string-twinkle 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes sunbeam-breathe {
+  from { opacity: 0.6; transform: rotate(0deg); }
+  to { opacity: 1; transform: rotate(2deg); }
+}
+
+@keyframes sparkle-drift {
+  from { opacity: 0.25; transform: translate(0, 0) scale(0.8); }
+  to { opacity: 0.9; transform: translate(12px, -18px) scale(1.25); }
+}
+
+@keyframes neon-pulse {
+  from { opacity: 0.45; transform: scale(0.95); }
+  to { opacity: 0.95; transform: scale(1.08); }
+}
+
+@keyframes neon-sweep {
+  0%, 58% { transform: translateX(-100%); opacity: 0; }
+  72% { opacity: 0.9; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes oven-flicker {
+  0% { opacity: 0.55; transform: scale(0.94); }
+  45% { opacity: 0.95; transform: scale(1.06); }
+  100% { opacity: 0.72; transform: scale(1.0); }
+}
+
+@keyframes steam-rise {
+  0% { transform: translateY(16px) translateX(0) scale(0.7); opacity: 0; }
+  25% { opacity: 0.55; }
+  100% { transform: translateY(-96px) translateX(18px) scale(1.45); opacity: 0; }
+}
+
+@keyframes string-twinkle {
+  from { opacity: 0.45; }
+  to { opacity: 0.95; }
+}
+
+/* Natale / Cozy living room: crackling hearth glow + twinkling tree lights + snow */
+.hearth-glow {
+  position: absolute;
+  bottom: 2%;
+  left: -10%;
+  width: 62vw;
+  height: 50vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 152 46 / 0.38) 0%, rgb(255 88 20 / 0.15) 45%, transparent 74%);
+  animation: oven-flicker 2.8s ease-in-out infinite alternate;
+}
+
+.tree-twinkle {
+  position: absolute;
+  top: 6%;
+  right: -6%;
+  width: 48vw;
+  height: 44vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 224 128 / 0.28) 0%, rgb(255 120 120 / 0.1) 48%, transparent 74%);
+  animation: string-twinkle 3.6s ease-in-out infinite alternate;
+}
+
+.snow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  width: var(--sz, 6px);
+  height: var(--sz, 6px);
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0.78;
+  animation: snow-fall var(--dur, 9s) linear infinite;
+  animation-delay: var(--del, 0s);
+}
+
+@keyframes snow-fall {
+  0% { transform: translate3d(0, -10px, 0); opacity: 0; }
+  12% { opacity: 0.9; }
+  88% { opacity: 0.85; }
+  100% { transform: translate3d(var(--drift, 24px), 106dvh, 0); opacity: 0; }
+}
+
+.scene-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--sky-pattern);
+  background-size: 34px 34px;
+  opacity: 0.5;
+}
+
+.scene-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 22% at 18% 18%, rgb(255 255 255 / 0.5), transparent 70%),
+    radial-gradient(ellipse 42% 20% at 84% 12%, rgb(255 255 255 / 0.42), transparent 70%),
+    radial-gradient(ellipse 80% 34% at 50% 108%, rgb(255 255 255 / 0.22), transparent 72%);
+}
+
+.game-screen[data-scene="toy"] .scene-sky::after {
+  background:
+    radial-gradient(ellipse 30% 13% at 14% 17%, rgb(255 255 255 / 0.92) 58%, transparent 72%),
+    radial-gradient(ellipse 36% 16% at 86% 10%, rgb(255 255 255 / 0.9) 58%, transparent 72%),
+    radial-gradient(ellipse 24% 10% at 62% 28%, rgb(255 255 255 / 0.55), transparent 72%);
+}
+
+.scene-floor {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 0;
+  height: 42%;
+  background: var(--floor-bg);
+  background-size: auto, auto, 144px 144px;
+  clip-path: polygon(0 22%, 100% 10%, 100% 100%, 0 100%);
+  box-shadow: inset 0 18px 28px rgb(0 0 0 / 0.25);
+}
+
+.game-screen[data-scene="neon"] .scene-floor,
+.game-screen[data-scene="pizzeria"] .scene-floor {
+  background-size: auto, 76px 76px;
+}
+
+.scene-decor {
+  position: absolute;
+  z-index: 1;
+  opacity: 0.95;
+  filter: drop-shadow(0 10px 14px rgb(10 10 40 / 0.28));
+}
+
+.scene-decor svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.decor-for {
+  display: none;
+}
+
+.game-screen[data-scene="toy"] .decor-toy,
+.game-screen[data-scene="neon"] .decor-neon,
+.game-screen[data-scene="pizzeria"] .decor-pizzeria {
+  display: block;
+}
+
+.decor-left {
+  left: -18px;
+  bottom: 38px;
+  width: clamp(120px, 24vmin, 230px);
+  transform: rotate(-4deg);
+}
+
+.decor-right {
+  right: -14px;
+  bottom: 30px;
+  width: clamp(110px, 22vmin, 210px);
+  transform: rotate(5deg);
+}
+
+.decor-bunting {
+  top: 0;
+  left: 50%;
+  width: min(88vw, 760px);
+  transform: translateX(-50%);
+}
+
+.game-screen:not([data-scene="pizzeria"]) .decor-bunting {
+  display: none;
+}
+
+.scene-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 112% 92% at 50% 42%, transparent 58%, rgb(12 6 36 / 0.34) 100%),
+    linear-gradient(180deg, rgb(10 6 34 / 0.14), transparent 16%, transparent 84%, rgb(10 6 34 / 0.2));
+}
+
+.game-screen > *:not(.scene):not(.scene-switcher) {
+  position: relative;
+  z-index: 3;
+}
+
+/* ---------- Chunky 3D buttons ---------- */
+
+.game-screen .icon-button,
+.game-win-overlay .win-button,
+.scene-switcher .switcher-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 3px solid rgb(16 10 38 / 0.88);
+  color: #fff;
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.55),
+    inset 0 -8px 0 rgb(0 0 0 / 0.18),
+    0 7px 0 var(--btn-shadow, #24124d),
+    0 16px 24px rgb(8 4 30 / 0.34);
+  transition: transform 110ms ease, box-shadow 110ms ease, filter 110ms ease;
+}
+
+.game-screen .icon-button::before,
+.game-win-overlay .win-button::before,
+.scene-switcher .switcher-button::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 5%;
+  left: 10%;
+  width: 52%;
+  height: 30%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.05));
+  pointer-events: none;
+}
+
+.game-screen .icon-button:active,
+.game-win-overlay .win-button:active,
+.scene-switcher .switcher-button:active {
+  transform: translateY(5px);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.45),
+    inset 0 -4px 0 rgb(0 0 0 / 0.16),
+    0 2px 0 var(--btn-shadow, #24124d),
+    0 8px 14px rgb(8 4 30 / 0.3);
+}
+
+.game-screen .icon-button svg,
+.game-win-overlay .win-button svg,
+.scene-switcher .switcher-button svg {
+  position: relative;
+  z-index: 2;
+  width: 58%;
+  height: 58%;
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.22));
+}
+
+/* ---------- HUD ---------- */
+
+.game-screen .hud {
+  grid-template-columns: 64px 1fr 64px;
+  min-height: 74px;
+  gap: 10px;
+}
+
+.game-screen .icon-button {
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
+}
+
+.game-screen .home-button {
+  --btn-shadow: var(--btn-home-shadow);
+  background: linear-gradient(180deg, var(--btn-home-a), var(--btn-home-b));
+}
+
+.game-screen .sound-button {
+  --btn-shadow: var(--btn-sound-shadow);
+  background: linear-gradient(180deg, var(--btn-sound-a), var(--btn-sound-b));
+}
+
+.game-screen .sound-button.off {
+  filter: saturate(0.35) brightness(0.82);
+  opacity: 1;
+}
+
+.progress-wrap {
+  position: relative;
+  justify-self: center;
+  width: min(292px, 50vw);
+}
+
+.game-screen .progress-pill {
+  width: 100%;
+  min-height: 64px;
+  border: 3px solid var(--hud-outline);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--hud-a), var(--hud-b));
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.28),
+    inset 0 -7px 0 rgb(0 0 0 / 0.3),
+    0 7px 0 var(--hud-outline),
+    0 16px 24px rgb(8 4 30 / 0.32);
+  color: #fff;
+  font-size: clamp(27px, 7vw, 38px);
+  font-weight: 900;
+  text-shadow: 0 3px 0 rgb(0 0 0 / 0.35);
+}
+
+.game-screen .progress-star {
+  display: inline-grid;
+  place-items: center;
+  width: 0.95em;
+  height: 0.95em;
+  color: var(--accent);
+  filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.3));
+}
+
+.game-screen .progress-star svg {
+  width: 100%;
+  height: 100%;
+}
+
+.combo-badge {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 8px);
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px 7px;
+  border: 3px solid #6b3b05;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe27a, #ff9f1a);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.65),
+    inset 0 -5px 0 rgb(120 55 0 / 0.28),
+    0 5px 0 #6b3b05,
+    0 10px 18px rgb(8 4 30 / 0.3);
+  color: #5b2d00;
+  font-family: "Arial Rounded MT Bold", "Fredoka", system-ui, sans-serif;
+  font-size: clamp(18px, 5vw, 25px);
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -8px) scale(0.72) rotate(-3deg);
+  transition: opacity 140ms ease, transform 180ms cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.combo-badge.visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1) rotate(-2deg);
+}
+
+.combo-badge svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* ---------- Board tray ---------- */
+
+.game-screen .board-stage {
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(22px, 4.2dvh, 42px) 0 clamp(18px, 3.5dvh, 36px);
+}
+
+.board-tray {
+  position: relative;
+  padding: clamp(6px, 1.4vmin, 10px);
+  border: 2px solid var(--tray-outline);
+  border-radius: clamp(22px, 5vmin, 34px);
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: 0 10px 24px rgb(8 4 30 / 0.2);
+  transition: opacity 0.45s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.board-tray.is-intro {
+  opacity: 0;
+  transform: scale(0.92) translateY(18px);
+}
+
+.board-tray::before {
+  content: none;
+}
+
+.game-screen .board {
+  position: relative;
+  padding: var(--tray-pad, 8px);
+  border-radius: clamp(16px, 3.8vmin, 26px);
+  background: rgb(15 20 40 / 0.14);
+  box-shadow: none;
+}
+
+.game-screen .board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.game-screen[data-scene="toy"] .board::before {
+  background-image:
+    radial-gradient(ellipse 90px 34px at 18% 16%, rgb(255 255 255 / 0.32) 58%, transparent 72%),
+    radial-gradient(ellipse 120px 42px at 82% 30%, rgb(255 255 255 / 0.24) 58%, transparent 72%),
+    radial-gradient(circle, rgb(255 255 255 / 0.75) 1.8px, transparent 2.8px);
+  background-size: auto, auto, 46px 46px;
+}
+
+.game-screen[data-scene="neon"] .board::before {
+  background-image:
+    linear-gradient(rgb(98 245 255 / 0.14) 2px, transparent 2px),
+    linear-gradient(90deg, rgb(98 245 255 / 0.14) 2px, transparent 2px);
+  background-size: 52px 52px;
+}
+
+.game-screen[data-scene="pizzeria"] .board::before {
+  background-image: repeating-conic-gradient(rgb(255 255 255 / 0.09) 0% 25%, transparent 0% 50%);
+  background-size: 58px 58px;
+}
+
+.game-screen .memory-card {
+  z-index: 1;
+  border-radius: 20%;
+}
+
+.game-screen .card-face {
+  border: 3px solid var(--card-front-border);
+  border-radius: 20%;
+  box-shadow:
+    inset 0 4px 0 rgb(255 255 255 / 0.62),
+    inset 0 -8px 0 rgb(0 0 0 / 0.2),
+    inset 0 0 0 2px rgb(255 255 255 / 0.16),
+    0 5px 0 rgb(0 0 0 / 0.16);
+}
+
+.game-screen .card-back {
+  border-color: var(--card-back-border);
+  background:
+    linear-gradient(115deg, transparent 32%, rgb(255 255 255 / 0.24) 46%, transparent 60%),
+    radial-gradient(circle at 30% 18%, rgb(255 255 255 / 0.34), transparent 34%),
+    var(--card-back-bg);
+}
+
+.game-screen .card-back::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border: 2px solid rgb(255 255 255 / 0.34);
+  border-radius: 15%;
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.32) 1.6px, transparent 2.6px);
+  background-size: 18px 18px;
+}
+
+.game-screen .card-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.26), transparent 38%, rgb(0 0 0 / 0.14));
+  pointer-events: none;
+}
+
+.card-back-emblem {
+  position: relative;
+  z-index: 1;
+  width: 54%;
+  aspect-ratio: 1;
+  color: var(--card-emblem);
+}
+
+.card-back-emblem svg {
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+
+.game-screen[data-scene="toy"] .emblem-toy svg,
+.game-screen[data-scene="neon"] .emblem-neon svg,
+.game-screen[data-scene="pizzeria"] .emblem-pizza svg,
+.game-screen[data-scene="natale"] .emblem-natale svg {
+  display: block;
+}
+
+.game-screen .card-front {
+  background: #fff9ec;
+  border-color: var(--card-front-border);
+  box-shadow: 0 3px 0 rgb(80 45 12 / 0.22);
+}
+
+.game-screen .card-front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.42), transparent 42%);
+  pointer-events: none;
+}
+
+.game-screen .figure-disc {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 15%;
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.45),
+    inset 0 -7px 0 rgb(0 0 0 / 0.08);
+}
+
+.game-screen .figure-art {
+  width: 96%;
+  height: 96%;
+  display: grid;
+  place-items: center;
+}
+
+.game-screen .figure-art .figure-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.game-screen .figure-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.game-screen .figure-glyph {
+  filter: drop-shadow(0 4px 3px rgb(80 45 5 / 0.22));
+}
+
+.game-screen .memory-card.is-matched {
+  transform: scale(0.82);
+  opacity: 0.28;
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.38s ease;
+}
+
+.game-screen .memory-card.is-matched .card-front {
+  border-color: #ffb703;
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.55),
+    0 0 18px var(--glow),
+    0 5px 10px rgb(5 8 36 / 0.22);
+}
+
+.game-screen .memory-card.is-matched .card-front::after {
+  content: none;
+}
+
+.game-screen .memory-card.is-wrong .card-front {
+  border-color: #ff8a3d;
+}
+
+/* ---------- Scene switcher (test) ---------- */
+
+.scene-switcher {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  padding: 7px;
+  border: 3px solid rgb(14 8 36 / 0.85);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(58 42 102 / 0.92), rgb(25 17 58 / 0.92));
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.22),
+    0 6px 0 rgb(10 6 30 / 0.55),
+    0 16px 26px rgb(8 4 30 / 0.36);
+}
+
+.scene-switcher .switcher-button {
+  --btn-shadow: #171033;
+  min-width: 58px;
+  height: 48px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7763b8, #46327f);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 950;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.scene-switcher .switcher-button svg {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+}
+
+.scene-switcher .switcher-button[data-scene-button="toy"] {
+  --btn-shadow: #8a5b00;
+}
+
+.scene-switcher .switcher-button[data-scene-button="neon"] {
+  --btn-shadow: #063a63;
+}
+
+.scene-switcher .switcher-button[data-scene-button="pizzeria"] {
+  --btn-shadow: #6d0d52;
+}
+
+.scene-switcher .switcher-button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #ffd76a, #ff9f1a);
+  color: #4f2700;
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.65),
+    inset 0 -6px 0 rgb(120 55 0 / 0.2),
+    0 2px 0 var(--btn-shadow),
+    0 8px 14px rgb(8 4 30 / 0.3);
+}
+
+/* ---------- Win overlay ---------- */
+
+.game-win-overlay {
+  background:
+    radial-gradient(circle at 50% 38%, rgb(255 210 62 / 0.28), transparent 48%),
+    rgb(20 10 46 / 0.56);
+  backdrop-filter: blur(4px);
+}
+
+.game-win-overlay.win-tier-3 {
+  background:
+    radial-gradient(circle at 50% 36%, rgb(255 220 75 / 0.42), transparent 54%),
+    rgb(28 12 52 / 0.58);
+}
+
+.game-win-overlay .win-panel {
+  position: relative;
+  border: 4px solid #6b3b12;
+  background: linear-gradient(180deg, #fffaf0, #ffe3aa);
+  box-shadow:
+    inset 0 4px 0 rgb(255 255 255 / 0.85),
+    inset 0 -10px 0 rgb(160 90 20 / 0.14),
+    0 10px 0 #6b3b12,
+    0 30px 54px rgb(8 4 30 / 0.45);
+  padding-top: 14px;
+  animation: win-panel-pop 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.game-win-overlay.win-tier-3 .win-panel {
+  border-color: #9a5b00;
+  background: linear-gradient(180deg, #fffdf2, #ffde85);
+  box-shadow:
+    inset 0 4px 0 rgb(255 255 255 / 0.9),
+    inset 0 -10px 0 rgb(180 105 0 / 0.18),
+    0 0 0 4px rgb(255 210 62 / 0.45),
+    0 0 42px rgb(255 204 51 / 0.55),
+    0 10px 0 #9a5b00,
+    0 30px 58px rgb(8 4 30 / 0.48);
+}
+
+.win-mascot-wrap {
+  position: relative;
+  height: clamp(132px, 23dvh, 196px);
+  min-height: 0;
+  margin: -12px auto 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.win-rays {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    rgb(255 209 54 / 0.36) 0deg 14deg,
+    transparent 14deg 30deg
+  );
+  mask-image: radial-gradient(circle, #000 18%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 72%);
+  animation: win-rays-spin 12s linear infinite;
+  pointer-events: none;
+}
+
+.win-mascot {
+  position: relative;
+  z-index: 1;
+  height: clamp(120px, 21dvh, 184px);
+  max-height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 14px rgb(80 45 5 / 0.25));
+}
+
+.win-mascot-1 {
+  animation: mascot-win-gentle 2.4s ease-in-out infinite alternate;
+}
+
+.win-mascot-2 {
+  animation: mascot-win-bounce 1.2s ease-in-out infinite;
+}
+
+.win-mascot-3 {
+  animation: mascot-win-champion 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+.game-win-overlay .win-stars {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  color: var(--gold);
+}
+
+.game-win-overlay .win-stars span {
+  display: inline-grid;
+  place-items: center;
+  transform-origin: center;
+}
+
+.game-win-overlay .win-stars span.is-pending {
+  color: #d8c8a4;
+  transform: scale(0.75);
+  opacity: 0.55;
+}
+
+.game-win-overlay .win-stars span.is-lit {
+  color: var(--gold);
+  animation: star-pop-in 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.game-win-overlay .win-stars svg {
+  width: clamp(46px, 13vw, 68px);
+  height: auto;
+  filter: drop-shadow(0 4px 0 rgb(120 55 0 / 0.35));
+}
+
+.game-win-overlay .win-stars .empty {
+  color: #d8c8a4;
+}
+
+.game-win-overlay.win-tier-3 .win-title {
+  color: #b45309;
+  text-shadow: 0 2px 0 rgb(255 255 255 / 0.8);
+}
+
+@keyframes win-panel-pop {
+  from { opacity: 0; transform: scale(0.72) translateY(28px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes win-rays-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mascot-win-gentle {
+  from { transform: translateY(0) rotate(-1deg); }
+  to { transform: translateY(-5px) rotate(1.5deg); }
+}
+
+@keyframes mascot-win-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.04); }
+}
+
+@keyframes mascot-win-champion {
+  0%, 100% { transform: translateY(0) scale(1) rotate(-2deg); }
+  45% { transform: translateY(-14px) scale(1.07) rotate(2deg); }
+}
+
+@keyframes star-pop-in {
+  0% { transform: scale(0.4) rotate(-28deg); opacity: 0.4; }
+  65% { transform: scale(1.32) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.game-win-overlay .win-button {
+  --btn-shadow: #0b6b5e;
+  width: 82px;
+  height: 82px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #4fe0c3, #0e9b8a);
+  font-size: 36px;
+}
+
+.game-win-overlay .win-button.secondary {
+  --btn-shadow: #8a5200;
+  background: linear-gradient(180deg, #ffd76a, #ff9f1a);
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.6),
+    inset 0 -8px 0 rgb(0 0 0 / 0.16),
+    0 7px 0 var(--btn-shadow),
+    0 16px 24px rgb(8 4 30 / 0.32);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (orientation: landscape) and (max-height: 620px) {
+  .game-screen .hud {
+    grid-template-columns: 56px 1fr 56px;
+    min-height: 64px;
+  }
+
+  .game-screen .icon-button {
+    width: 56px;
+    height: 56px;
+    border-radius: 19px;
+  }
+
+  .game-screen .progress-pill {
+    min-height: 56px;
+  }
+
+  .game-screen .board-stage {
+    padding-top: 18px;
+    padding-bottom: 74px;
+  }
+
+  .decor-left,
+  .decor-right {
+    width: clamp(92px, 20vmin, 150px);
+    bottom: 22px;
+  }
+
+  .scene-switcher .switcher-button {
+    height: 44px;
+    min-width: 52px;
+  }
+}
+
+@media (max-width: 560px) {
+  .scene-switcher {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .scene-switcher .switcher-button {
+    min-width: 52px;
+    padding: 5px 9px;
+  }
+
+  .scene-switcher .switcher-button span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-screen .icon-button,
+  .game-win-overlay .win-button,
+  .scene-switcher .switcher-button,
+  .combo-badge {
+    transition-duration: 60ms;
+  }
+
+  .scene-fx *,
+  .snow-layer *,
+  .win-rays,
+  .win-mascot,
+  .game-win-overlay .win-panel,
+  .game-win-overlay .win-stars span.is-lit {
+    animation: none;
+  }
+}

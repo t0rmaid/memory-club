@@ -1,0 +1,25 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
+
+# Signing keys & secrets (never commit!)
+*.keystore
+*.jks
+*.p12
+.env
+.env.*
+google-services.json
+
+# Working drafts & scratch assets
+scratch/
+mockups/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
